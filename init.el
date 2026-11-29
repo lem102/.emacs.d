@@ -436,7 +436,7 @@ Setting this to a non-nil value will cause different features to be loaded.")
   ("M-p" . flymake-goto-prev-error))
 
 (use-package jacob-flymake
-  :functions (jacob-flymake-use-package))
+  :functions (jacob-flymake-use-package jacob-flymake-buffer-error-p))
 
 (use-package consult-project-extra
   :defer t
@@ -1271,7 +1271,8 @@ $0")
   (add-to-list 'apheleia-mode-alist '(fennel-mode . lisp-indent))
 
   (add-to-list 'apheleia-skip-functions #'region-active-p)
-  (add-to-list 'apheleia-skip-functions #'active-minibuffer-window))
+  (add-to-list 'apheleia-skip-functions #'active-minibuffer-window)
+  (add-to-list 'apheleia-skip-functions #'jacob-flymake-buffer-error-p))
 
 (use-package jacob-apheleia
   :after apheleia

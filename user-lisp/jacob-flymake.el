@@ -6,6 +6,7 @@
 ;;; Code:
 
 (require 'jacob-utils)
+(require 'flymake)
 
 ;;;###autoload
 (defun jacob-elisp-flymake-check-removals (report-fn &rest _args)
@@ -111,6 +112,15 @@ This is a flymake backend, hence it uses REPORT-FN to report diagnostics."
                                                ":functions should be a list.")
                       diags)))))))
     (funcall report-fn diags)))
+
+;;;###autoload
+(defun jacob-flymake-buffer-error-p ()
+  "Return non-nil if there is an error flymake diagnostic in the current buffer.
+
+This will only work on eglot errors, but at the moment that meets my
+requirements."
+  (seq-some (lambda (d) (eq (flymake-diagnostic-type d) 'eglot-error))
+            (flymake-diagnostics)))
 
 (provide 'jacob-flymake)
 
