@@ -513,6 +513,9 @@ This is a flymake backend, hence it uses REPORT-FN to report diagnostics."
                                                  "Case class is missing final."))
                       missing-final-nodes))))
 
+;; TODO: catch anonymous functions like Future.successful(_) and convert them to Future.successful
+;; TODO: flymake backend to catch "... == Some(...)" and suggest to use ".contains(...)" instead
+
 (defun jacob-scala-setup-flymake ()
   "Activate flymake diagnostics functions."
   (add-hook 'flymake-diagnostic-functions #'jacob-flymake-scala-filename-alignment nil "LOCAL")
