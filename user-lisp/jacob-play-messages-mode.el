@@ -6,7 +6,7 @@
 ;;; Code:
 
 (defvar jacob-play-messages-font-lock-keywords
-  '(("^[[:alpha:].]+" . font-lock-variable-name-face)
+  '(("^[[:alpha:].0-9]+" . font-lock-variable-name-face)
     ("^#.*" . font-lock-comment-face))
   "Syntax highlighting for Play Framework message files.")
 
