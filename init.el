@@ -1268,6 +1268,7 @@ $0")
   (add-to-list 'apheleia-mode-alist '(gdscript-ts-mode . gdscript-formatter))
   (add-to-list 'apheleia-mode-alist '("\\.routes\\'" . play-routes))
   (add-to-list 'apheleia-mode-alist '(scala-mode . scalafmt))
+  (add-to-list 'apheleia-mode-alist '(scala-ts-mode . scalafmt))
   (add-to-list 'apheleia-mode-alist '(fennel-mode . lisp-indent))
 
   (add-to-list 'apheleia-skip-functions #'region-active-p)
