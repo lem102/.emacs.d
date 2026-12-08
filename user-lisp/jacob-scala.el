@@ -210,16 +210,22 @@ Interactively, fix the current buffer's package."
   (interactive (list (buffer-file-name)))
   (with-temp-file file
     (insert-file-contents file)
-    (when-let* ((calculated-package (jacob-scala-calculate-package file))
-                (package-identifier-bounds (seq-first
-                                            (treesit-query-range
-                                             (treesit-parser-root-node (treesit-parser-create 'scala (current-buffer)))
-                                             '((package_identifier (identifier) @x))))))
+    (let* ((calculated-package (jacob-scala-calculate-package file))
+           (package-identifier-bounds (seq-first
+                                       (treesit-query-range
+                                        (treesit-parser-root-node (treesit-parser-create 'scala (current-buffer)))
+                                        '((package_identifier (identifier) @x))))))
       (save-excursion
-        (delete-region (car package-identifier-bounds)
-                       (cdr package-identifier-bounds))
-        (goto-char (car package-identifier-bounds))
-        (insert calculated-package)))))
+        (if package-identifier-bounds
+            (progn
+              (delete-region (car package-identifier-bounds)
+                             (cdr package-identifier-bounds))
+              (goto-char (car package-identifier-bounds))
+              (insert calculated-package))
+          ;; TODO: handle no comment
+          (goto-char (point-min))
+          (search-forward "*/") ; go to just after the first comment in the file, a cheesy regex search for */ will do!
+          (insert (format "\npackage %s\n" calculated-package)))))))
 
 ;; TODO: figure out more automatic method of fixing packages on the fly
 ;; metals should be doing this for us, needs a change in eglot
