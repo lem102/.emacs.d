@@ -1226,6 +1226,25 @@ $0")
   :hook ((message-mode-hook . jacob-disable-auto-save-in-buffer))
   :custom ((message-send-mail-function 'smtpmail-send-it)))
 
+(use-package gnus
+  :defer t)
+
+(use-package gnus-group
+  :after gnus
+  :functions (gnus-group-get-new-news))
+
+(use-package gnus-notifications
+  :after gnus
+  :custom ((gnus-notifications-minimum-level 3))
+  :config
+  (add-hook 'gnus-after-getting-new-news-hook #'gnus-notifications))
+
+(use-package gnus-demon
+  :after gnus
+  :functions (gnus-demon-add-handler)
+  :config
+  (gnus-demon-add-handler #'gnus-group-get-new-news 2 nil))
+
 (use-package nxml-mode
   :mode ("Directory.Packages.props" . nxml-mode))
 
