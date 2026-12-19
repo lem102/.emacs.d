@@ -975,7 +975,8 @@ $0")
    '((octave . t)
      (sql . t)
      (js . t)
-     (mermaid . t)))
+     (mermaid . t)
+     (shell . t)))
 
   (setopt org-startup-folded t
           org-tags-column 0
