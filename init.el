@@ -490,9 +490,12 @@ $0")
            (completions-max-height 20)))
 
 (use-package corfu
-  :custom ((corfu-auto nil)
+  :custom ((corfu-auto t)
            (corfu-auto-delay 0.2)
-           (corfu-auto-prefix 2)))
+           (corfu-auto-prefix 2))
+  :bind ( :map corfu-map
+          ("SPC" . corfu-insert-separator)
+          ("M-SPC" . nil)))
 
 (use-package vertico
   :if (and (not jacob-is-android)
@@ -914,7 +917,8 @@ $0")
   :hook ((emacs-lisp-mode-hook . apheleia-mode)
          (emacs-lisp-mode-hook . yas-minor-mode)
          (emacs-lisp-mode-hook . electric-indent-local-mode)
-         (emacs-lisp-mode-hook . flymake-mode))
+         (emacs-lisp-mode-hook . flymake-mode)
+         (emacs-lisp-mode-hook . corfu-mode))
   :config
   (keymap-set emacs-lisp-mode-menu "<eval-defun>" '("Evaluate definition" . eval-defun))
   (jacob-defhookf emacs-lisp-mode-hook
