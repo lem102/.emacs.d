@@ -29,6 +29,20 @@
     (let* ((default-directory "~/dev/yay/"))
       (async-shell-command "makepkg -si"))))
 
+(defun jacob-trim-media ()
+  "Trim a media file using `ffmpeg'."
+  (interactive)
+  (let* ((input-file (read-file-name "Input file: "))
+         (output-file (read-file-name "Output file: " default-directory (file-name-nondirectory input-file)))
+         (start-time   (read-string "Start time (HH:MM:SS): " "00:00:00"))
+         (end-time   (read-string "End time (HH:MM:SS): " "00:01:00"))
+         (command (format "ffmpeg -i %s -ss %s -to %s -c copy %s"
+                          input-file
+                          start-time
+                          end-time
+                          output-file)))
+    (async-shell-command command "*ffmpeg-trim*")))
+
 (provide 'jacob-eshell)
 
 ;;; jacob-eshell.el ends here
