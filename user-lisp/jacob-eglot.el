@@ -69,7 +69,7 @@ The idea being that they will establish a connection between each other."
            (sbt-buffer (jacob-project-sbt project))) ; start sbt in the project
       (push (cons (buffer-name sbt-buffer) port) jacob-sbt-port-table) ; record the port used for later...
       (with-current-buffer sbt-buffer
-        (while (not (search-forward "started sbt server" nil "NOERROR")) ; wait for sbt to start its server
+        (while (not (re-search-forward "\\(started sbt server\\|starting sbt server in the background\\)" nil "NOERROR")) ; wait for sbt to start its server
           ;; TODO: handle existing sbt server (kill and start new one)
           (accept-process-output)
           (goto-char (point-min)))))
