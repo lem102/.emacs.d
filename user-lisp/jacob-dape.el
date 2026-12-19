@@ -34,6 +34,7 @@
 
 - Signal to metals via eglot that I want to start a debugging session
 - Add the returned uri to CONFIG"
+  ;; TODO: figure out how to induce a hot reload on the play side
   (let* ((host "localhost")
          (sbt-port (alist-get (sbt:buffer-name) jacob-sbt-port-table nil nil #'string=))
          (session (eglot-execute (eglot-current-server)
