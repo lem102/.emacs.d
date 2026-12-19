@@ -789,8 +789,7 @@ $0")
         ls-lisp-dirs-first t))
 
 (use-package dired
-  :hook ((dired-mode-hook . dired-hide-details-mode)
-         (dired-mode-hook . auto-revert-mode))
+  :hook ((dired-mode-hook . auto-revert-mode))
   :custom ((dired-auto-revert-buffer t)
            (dired-auto-toggle-b-switch t)
            (dired-mouse-drag-files t)
