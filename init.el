@@ -490,7 +490,7 @@ $0")
            (completions-max-height 20)))
 
 (use-package corfu
-  :custom ((corfu-auto t)
+  :custom ((corfu-auto nil)
            (corfu-auto-delay 0.2)
            (corfu-auto-prefix 2)))
 
