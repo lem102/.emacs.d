@@ -1460,11 +1460,17 @@ $0")
 
 (use-package gptel
   :defer t
+  :functions (gptel-get-tool)
   :config
   (require 'gptel-integrations)
-  (add-to-list 'gptel-prompt-prefix-alist '(org-mode . "** "))
   :custom ((gptel-confirm-tool-calls t)
            (gptel-default-mode #'org-mode)))
+
+(use-package gptel-agent
+  :after gptel
+  :config
+  (add-to-list 'gptel-tools (gptel-get-tool "WebSearch"))
+  (add-to-list 'gptel-tools (gptel-get-tool "WebFetch")))
 
 (use-package mcp
   :after gptel)
