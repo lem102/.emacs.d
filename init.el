@@ -2,6 +2,10 @@
 ;;; Commentary:
 ;;; Code:
 
+(when (version< emacs-version "31.1")
+  (add-to-list load-path (file-name-concat (file-name-directory user-init-file)
+					                       "user-lisp")))
+
 ;; use-package
 
 (use-package use-package
