@@ -69,7 +69,8 @@
                    nov
                    dictionary
                    google-translate
-                   vertico)))
+                   vertico
+                   corfu)))
   (dolist (package packages)
     (package-install package)))
 
