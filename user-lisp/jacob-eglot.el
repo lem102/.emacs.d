@@ -89,26 +89,6 @@ Intended as an advice :before `eglot-shutdown'."
                                     (buffer-list))))
     (kill-buffer sbt-buffer)))
 
-;; TODO: is this needed anymore?
-;; no i think it is builtin!
-(cl-defmethod eglot-client-capabilities :around (server)
-  "Try add support for workspace/willRenameFiles notification."
-  (let* ((base (cl-call-next-method)))
-    (setf (cl-getf (cl-getf (cl-getf base :workspace)
-                            :fileOperations)
-                   :willRename)
-          t)
-    base))
-
-;; i have added this ^implementation^. i wonder how eglot will then function given there is no implementation....
-
-(cl-defmethod eglot-handle-notification
-  (_server (_method (eql workspace/didRenameFiles))
-           &allow-other-keys)
-  ;; is this needed? or is this to handle a notification from the server?
-  "Handle the workspace/willRenameFiles notification."
-  (debug nil "jacob just did a sick rename"))
-
 (defun jacob-eglot--after-set-visited-file-name-hook ()
   "Maybe send workspace/willRenameFiles to server.
 
