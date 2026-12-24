@@ -17,6 +17,16 @@
     (re-search-forward "\\[info\\] \\([a-z-]+\\)")
     (match-string 1)))
 
+(defun jacob-sbt-it/test ()
+  "Run the it tests in the current sbt project."
+  (interactive)
+  (sbt-command "it/test"))
+
+(defun jacob-sbt-lint ()
+  "Run the linter in the current sbt project."
+  (interactive)
+  (sbt-command "lint"))
+
 (provide 'jacob-sbt)
 
 ;;; jacob-sbt.el ends here
