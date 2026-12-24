@@ -748,7 +748,8 @@ $0")
   :hook ((sbt-mode-hook . compilation-shell-minor-mode))
   :functions (sbt:initialize-for-compilation-mode)
   :config
-  (advice-add #'sbt:initialize-for-compilation-mode :override #'ignore))
+  (advice-add #'sbt:initialize-for-compilation-mode :override #'ignore)
+  :custom ((sbt:program-name "sbtn")))
 
 (use-package jacob-scala
   :hook ((scala-ts-mode-hook . jacob-scala-setup-flymake))
