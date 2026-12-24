@@ -337,6 +337,37 @@ lets you select one via completion, and inserts it at the top of the file."
     (delete-region region-start region-end)
     (insert play-json-code)))
 
+(defun jacob-play-message ()
+  "Extract highlighted text to play messages file.
+
+Prompt for message key."
+  (interactive)
+  (unless (region-active-p)
+    (user-error "No active region"))
+  (let* ((text (buffer-substring (region-beginning) (region-end)))
+         (message-buffer (seq-find (lambda (f)
+                                     (string= (file-name-nondirectory f)
+                                              "messages.en"))
+                                   (project-files (project-current))))
+         (twirl-buffer (current-buffer))
+         (message-key (completing-read "Message key: "
+                                       (with-current-buffer message-buffer
+                                         (let* (keys)
+                                           (save-excursion
+                                             (goto-char (point-min))
+                                             (while (re-search-forward "^[a-zA-Z0-9.]+" nil "NOERROR")
+                                               (push (match-string 0) keys)))
+                                           keys))))
+         (message-buffer-inserted-text (format "\n%s = %s" message-key text))
+         (twirl-buffer-inserted-text (format "@messages(\"%s\")" message-key)))
+    (with-current-buffer message-buffer
+      (save-excursion
+        (goto-char (point-max))
+        (insert message-buffer-inserted-text)))
+    (with-current-buffer twirl-buffer
+      (delete-region (region-beginning) (region-end))
+      (insert twirl-buffer-inserted-text))))
+
 ;;; edit json string
 
 (defvar jacob-scala-edit-json-string-node nil
