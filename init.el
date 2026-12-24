@@ -1490,8 +1490,7 @@ $0")
   :functions (gptel-get-tool)
   :config
   (require 'gptel-integrations)
-  :custom ((gptel-confirm-tool-calls t)
-           (gptel-default-mode #'org-mode)))
+  :custom ((gptel-default-mode #'org-mode)))
 
 (use-package gptel-agent
   :after gptel
