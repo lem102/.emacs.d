@@ -34,7 +34,7 @@
 - Add the returned uri to CONFIG"
   ;; TODO: figure out how to induce a hot reload on the play side
   (let* ((host "localhost")
-         (sbt-port (alist-get (sbt:buffer-name) jacob-sbt-port-table nil nil #'string=))
+         (sbt-port (alist-get (project-current) jacob-sbt-port-table nil nil #'equal))
          (session (eglot-execute (eglot-current-server)
                                  (list :command "debug-adapter-start"
                                        :arguments (list :hostName host

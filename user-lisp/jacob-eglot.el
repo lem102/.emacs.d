@@ -61,33 +61,22 @@ Disables the eglot backend when inside a `.g8' template."
 
 The idea being that they will establish a connection between each other."
   (save-window-excursion
-    (message "Starting sbt...")
-    (let* ((port (incf jacob-sbt-port-number))
-           (sbt:program-options (list "-Dsbt.supershell=false"
-                                      "-jvm-debug"
-                                      (number-to-string port)))
-           (sbt-buffer (jacob-project-sbt project))) ; start sbt in the project
-      (push (cons (buffer-name sbt-buffer) port) jacob-sbt-port-table) ; record the port used for later...
-      (with-current-buffer sbt-buffer
-        (while (not (re-search-forward "\\(started sbt server\\|starting sbt server in the background\\)" nil "NOERROR")) ; wait for sbt to start its server
-          ;; TODO: handle existing sbt server (kill and start new one)
-          (accept-process-output)
-          (goto-char (point-min)))))
-    (message "Sbt started. Starting metals...")
-    '("metals" :initializationOptions (:isHttpEnabled t))))
+    (let* ((port (incf jacob-sbt-port-number)))
+      (push (cons project port) jacob-sbt-port-table)
+      (with-temp-buffer
+        (insert (format "-jvm-debug %d" port))
+        (write-file (file-name-concat (project-root project) ".sbtopts")))
+      `("metals"
+        "-Dsbt.supershell=false"
+        :initializationOptions (:isHttpEnabled t)))))
 
 ;;;###autoload
 (defun jacob-eglot-metals-shutdown-sbt-server (server &rest _args)
   "Stop any associated sbt server associated to SERVER.
 
 Intended as an advice :before `eglot-shutdown'."
-  (when-let* ((nickname (eglot-project-nickname server))
-              (sbt-buffer (seq-find (lambda (buffer)
-                                      (string-match-p (format "\\*sbt\\*<~.*%s/>"
-                                                              nickname)
-                                                      (buffer-name buffer)))
-                                    (buffer-list))))
-    (kill-buffer sbt-buffer)))
+  (let* ((default-directory (project-root (eglot--project server))))
+    (ignore-errors (sbt-command "shutdown"))))
 
 (defun jacob-eglot--after-set-visited-file-name-hook ()
   "Maybe send workspace/willRenameFiles to server.
